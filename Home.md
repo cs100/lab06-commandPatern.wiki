@@ -12,32 +12,32 @@ Since this lab relies on a completed composite pattern, you have been provided w
 
 You have also been provided with a main function in calculator.cpp that will deal with user input and output, and interface that user I/O with the menu class. This menu has the following commands:
 * Exit the program
-* *  Typing "exit" as a command will exit the program
+  * Typing "exit" as a command will exit the program
 * Undo a command
-* * Typing "undo" will go back to the last command, and can be called until there are no more commands to undo
+  * Typing "undo" will go back to the last command, and can be called until there are no more commands to undo
 * Redo a command
-* * Typing "redo" will go forward to the next command, and can be called until there are no more commands to redo
+  * Typing "redo" will go forward to the next command, and can be called until there are no more commands to redo
 * Do a Calculation
-* * Do a running calculation. This calculation must start with a single number (ex: 3), and after a single number has been input should take an operator followed by a number (ex: + 10). Note that a space is required between the operator and the number. 
+  * Do a running calculation. This calculation must start with a single number (ex: 3), and after a single number has been input should take an operator followed by a number (ex: + 10). Note that a space is required between the operator and the number. 
 
 ##The Menu Class
 The menu class is used as an interface between user input and the commands that are created for keeping track of the calculation. It contains two internal members `vector<Command*> history`, which is used to hold all the commands that have bene run, and `int history_index`, which is used to keep track of our position in history. 
 
 The menu class also has the following functions, which have been declared but their functionality has not yet been written. 
 * Menu()
-* * Constructor, which properly sets all necessary data members
+  * Constructor, which properly sets all necessary data members
 * void execute() 
-* * Executes the command that is currently referred to, if any commands exist.
+  * Executes the command that is currently referred to, if any commands exist.
 * bool initialized() 
-* * Checks if the history has an initial command, this is necessary because the first command must be a number with no operation
+  * Checks if the history has an initial command, this is necessary because the first command must be a number with no operation
 * void add_command(Command* cmd)
-* * Adds or replaces a command object to the next position after the history command currently referred to and advances the history_index
+  * Adds or replaces a command object to the next position after the history command currently referred to and advances the history_index
 * Command* get_command()
-* * Returns the current command referred to so it can be used as the base for the next command
+  * Returns the current command referred to so it can be used as the base for the next command
 * void undo()
-* * Undo a command, going back to the statement before the command currently referred to (being careful to check history's size)
+  * Undo a command, going back to the statement before the command currently referred to (being careful to check history's size)
 * void redo()
-* * Redo a command, going forward to the statement after the command currently referred to (being careful to check history's size)
+  * Redo a command, going forward to the statement after the command currently referred to (being careful to check history's size)
 
 ##The Command Class
 You will also have to create command classes, which are capable of encapsulating the current state of a calculation. Since we are doing a running calculation, you do not need to worry about accounting for precedence. Instead you can guarantee that the composite tree from the last command will be one child of the new command, and the new value input will be the other child (with the parent of both being determined by the operator that is input by the user).
